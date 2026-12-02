@@ -9,7 +9,8 @@ if not os.path.exists(BIG):
     import random; random.seed(3)
     with open(BIG,'w') as f:
         f.write('NrFaktury,Data,KlientID,ProduktID,Ilosc,Wartosc\n')
-        for i in range(400000): f.write(f'F{i},2026-{random.randint(1,12):02d}-{random.randint(1,28):02d},K{random.randint(1,5000)},P{random.randint(1,300)},{random.randint(1,20)},{random.random()*1000:.2f}\n'); errors=[]; res=[]
+        for i in range(400000): f.write(f'F{i},2026-{random.randint(1,12):02d}-{random.randint(1,28):02d},K{random.randint(1,5000)},P{random.randint(1,300)},{random.randint(1,20)},{random.random()*1000:.2f}\n')
+errors=[]; res=[]
 def check(n,c,i=''): res.append((n,bool(c),str(i))); print(('PASS ' if c else 'FAIL ')+n+(' — '+str(i) if i else ''), flush=True)
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={'width':1440,'height':900})
