@@ -1,3 +1,4 @@
+[hidden]{ display:none !important; }
 /* Power BI Data Master — styl iOS: systemowa typografia, szkło na warstwach pływających, tryb ciemny, iPhone-first. */
 :root{
   color-scheme: light dark;

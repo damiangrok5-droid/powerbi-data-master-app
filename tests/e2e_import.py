@@ -22,6 +22,7 @@ with sync_playwright() as p:
     fs=pg.evaluate('() => window.__pbi.state.project.files.map(f => ({n:f.name, st:f.status, enc:f.detectedEncoding, sep:f.detectedSeparator, sheets:(f.sheets||[]).map(s=>s.name+":"+(s.totalRows||s.rows)), err:f.error}))')
     for f in fs: print('  ', f)
     check('import 7 formatów (CSV, XLSX, XLS, JSON, TXT, XML, Parquet)', all(not f['err'] for f in fs), [f['n'] for f in fs if f['err']])
+    check('baner DEMO ukryty dla własnych plików', not pg.is_visible('#demoBanner'))
     check('CSV cp1250 wykryty', any(f['n']=='zamowienia.csv' and f['enc']=='windows-1250' for f in fs))
     pg.screenshot(path=os.path.join(SHOTS,'import-desktop.png'))
     pg.click('[data-act="analyze"] >> nth=0'); pg.wait_for_function('() => !!window.__pbi.D', timeout=60000)

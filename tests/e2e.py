@@ -17,6 +17,7 @@ with sync_playwright() as p:
     ext = []
     pg.on('request', lambda r: ext.append(r.url) if not r.url.startswith(URL.rstrip('/')) and not r.url.startswith(('data:','blob:')) else None)
     pg.goto(URL); pg.wait_for_selector('#view .page-head, #view .hero-empty', timeout=15000)
+    check('baner DEMO ukryty bez demo', not pg.is_visible('#demoBanner'))
     check('pusty stan bez danych', 'Brak danych' in pg.inner_text('#view') or 'Dane demonstracyjne' in pg.inner_text('#view'))
     for r in ROUTES[1:]:
         pg.goto(URL + '#/' + r); pg.wait_for_timeout(250)
@@ -93,6 +94,8 @@ with sync_playwright() as p:
     ow = m.evaluate('() => document.documentElement.scrollWidth > window.innerWidth + 1')
     check('iPhone: brak poziomego przewijania strony', not ow)
     m.emulate_media(color_scheme='dark'); m.goto(URL + '#/dashboard'); m.wait_for_timeout(400); m.screenshot(path=f'{SHOTS}/dashboard-iphone-dark.png')
+    m.click('#leaveDemo'); m.wait_for_timeout(500)
+    check('zamknięcie demo ukrywa baner i czyści projekt', not m.is_visible('#demoBanner') and m.evaluate('() => !window.__pbi.D && window.__pbi.state.project.files.length === 0'))
     check('brak żądań do zewnętrznych serwerów', not ext, ext[:3])
     check('brak błędów konsoli / JS', not errors, errors[:5])
     b.close()
