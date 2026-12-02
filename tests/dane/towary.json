@@ -1,0 +1,204 @@
+{
+ "towary": [
+  {
+   "KodTowaru": "T100",
+   "Nazwa": "Towar 1",
+   "Grupa": "Napoje"
+  },
+  {
+   "KodTowaru": "T101",
+   "Nazwa": "Towar 2",
+   "Grupa": "Słodycze"
+  },
+  {
+   "KodTowaru": "T102",
+   "Nazwa": "Towar 3",
+   "Grupa": "Napoje"
+  },
+  {
+   "KodTowaru": "T103",
+   "Nazwa": "Towar 4",
+   "Grupa": "Słodycze"
+  },
+  {
+   "KodTowaru": "T104",
+   "Nazwa": "Towar 5",
+   "Grupa": "Napoje"
+  },
+  {
+   "KodTowaru": "T105",
+   "Nazwa": "Towar 6",
+   "Grupa": "Napoje"
+  },
+  {
+   "KodTowaru": "T106",
+   "Nazwa": "Towar 7",
+   "Grupa": "Nabiał"
+  },
+  {
+   "KodTowaru": "T107",
+   "Nazwa": "Towar 8",
+   "Grupa": "Nabiał"
+  },
+  {
+   "KodTowaru": "T108",
+   "Nazwa": "Towar 9",
+   "Grupa": "Słodycze"
+  },
+  {
+   "KodTowaru": "T109",
+   "Nazwa": "Towar 10",
+   "Grupa": "Słodycze"
+  },
+  {
+   "KodTowaru": "T110",
+   "Nazwa": "Towar 11",
+   "Grupa": "Słodycze"
+  },
+  {
+   "KodTowaru": "T111",
+   "Nazwa": "Towar 12",
+   "Grupa": "Nabiał"
+  },
+  {
+   "KodTowaru": "T112",
+   "Nazwa": "Towar 13",
+   "Grupa": "Napoje"
+  },
+  {
+   "KodTowaru": "T113",
+   "Nazwa": "Towar 14",
+   "Grupa": "Pieczywo"
+  },
+  {
+   "KodTowaru": "T114",
+   "Nazwa": "Towar 15",
+   "Grupa": "Napoje"
+  },
+  {
+   "KodTowaru": "T115",
+   "Nazwa": "Towar 16",
+   "Grupa": "Nabiał"
+  },
+  {
+   "KodTowaru": "T116",
+   "Nazwa": "Towar 17",
+   "Grupa": "Pieczywo"
+  },
+  {
+   "KodTowaru": "T117",
+   "Nazwa": "Towar 18",
+   "Grupa": "Pieczywo"
+  },
+  {
+   "KodTowaru": "T118",
+   "Nazwa": "Towar 19",
+   "Grupa": "Słodycze"
+  },
+  {
+   "KodTowaru": "T119",
+   "Nazwa": "Towar 20",
+   "Grupa": "Pieczywo"
+  },
+  {
+   "KodTowaru": "T120",
+   "Nazwa": "Towar 21",
+   "Grupa": "Słodycze"
+  },
+  {
+   "KodTowaru": "T121",
+   "Nazwa": "Towar 22",
+   "Grupa": "Nabiał"
+  },
+  {
+   "KodTowaru": "T122",
+   "Nazwa": "Towar 23",
+   "Grupa": "Napoje"
+  },
+  {
+   "KodTowaru": "T123",
+   "Nazwa": "Towar 24",
+   "Grupa": "Pieczywo"
+  },
+  {
+   "KodTowaru": "T124",
+   "Nazwa": "Towar 25",
+   "Grupa": "Nabiał"
+  },
+  {
+   "KodTowaru": "T125",
+   "Nazwa": "Towar 26",
+   "Grupa": "Pieczywo"
+  },
+  {
+   "KodTowaru": "T126",
+   "Nazwa": "Towar 27",
+   "Grupa": "Pieczywo"
+  },
+  {
+   "KodTowaru": "T127",
+   "Nazwa": "Towar 28",
+   "Grupa": "Słodycze"
+  },
+  {
+   "KodTowaru": "T128",
+   "Nazwa": "Towar 29",
+   "Grupa": "Nabiał"
+  },
+  {
+   "KodTowaru": "T129",
+   "Nazwa": "Towar 30",
+   "Grupa": "Pieczywo"
+  },
+  {
+   "KodTowaru": "T130",
+   "Nazwa": "Towar 31",
+   "Grupa": "Nabiał"
+  },
+  {
+   "KodTowaru": "T131",
+   "Nazwa": "Towar 32",
+   "Grupa": "Nabiał"
+  },
+  {
+   "KodTowaru": "T132",
+   "Nazwa": "Towar 33",
+   "Grupa": "Pieczywo"
+  },
+  {
+   "KodTowaru": "T133",
+   "Nazwa": "Towar 34",
+   "Grupa": "Nabiał"
+  },
+  {
+   "KodTowaru": "T134",
+   "Nazwa": "Towar 35",
+   "Grupa": "Napoje"
+  },
+  {
+   "KodTowaru": "T135",
+   "Nazwa": "Towar 36",
+   "Grupa": "Napoje"
+  },
+  {
+   "KodTowaru": "T136",
+   "Nazwa": "Towar 37",
+   "Grupa": "Nabiał"
+  },
+  {
+   "KodTowaru": "T137",
+   "Nazwa": "Towar 38",
+   "Grupa": "Nabiał"
+  },
+  {
+   "KodTowaru": "T138",
+   "Nazwa": "Towar 39",
+   "Grupa": "Pieczywo"
+  },
+  {
+   "KodTowaru": "T139",
+   "Nazwa": "Towar 40",
+   "Grupa": "Pieczywo"
+  }
+ ]
+}

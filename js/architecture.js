@@ -1,0 +1,27 @@
+// Trzy warianty architektury (A prosty, B rekomendowany/skalowalny, C enterprise) z porównaniem i regułą wyboru.
+import { fmtInt } from './util.js';
+export function buildArchitecture(tables, files, decisions) {
+  const rows = tables.reduce((a, t) => a + t.rowCount, 0);
+  const sources = new Set(files.map(f => f.source || 'Bez grupy')).size;
+  const nFiles = files.length;
+  const users = decisions.users || null, refresh = decisions.refresh || null;
+  const usersN = users ? ({ 'do 10': 10, '10–50': 50, '50–200': 200, '200–1000': 1000, 'ponad 1000': 5000 })[users] || null : null;
+  const freqHigh = refresh && /godzin|czasie rzeczywistym|kilka razy/.test(refresh);
+  let rec = 'A'; const why = [];
+  if (rows > 50000000 || sources >= 8 || (usersN && usersN > 1000)) { rec = 'C'; why.push(rows > 50000000 ? `duży wolumen (${fmtInt(rows)} wierszy)` : sources >= 8 ? `${sources} grup źródeł` : 'ponad 1000 użytkowników'); }
+  else if (rows > 1000000 || sources >= 3 || nFiles > 6 || (usersN && usersN > 50) || freqHigh) { rec = 'B'; why.push(...[rows > 1000000 && `${fmtInt(rows)} wierszy`, sources >= 3 && `${sources} grupy źródeł`, nFiles > 6 && `${nFiles} plików`, usersN && usersN > 50 && `${users} użytkowników`, freqHigh && `odświeżanie: ${refresh}`].filter(Boolean)); }
+  else why.push(`mały wolumen (${fmtInt(rows)} wierszy), ${sources} ${sources === 1 ? 'grupa' : 'grupy'} źródeł, ${nFiles} plików`);
+  const assumptions = [];
+  if (!users) assumptions.push('liczba użytkowników nieznana — przyjęto ≤ 50 (odpowiedz w sekcji Pytania)');
+  if (!refresh) assumptions.push('częstotliwość odświeżania nieznana — przyjęto raz dziennie');
+  const criteria = ['wydajność', 'koszt', 'skalowalność', 'łatwość utrzymania', 'wymagane kompetencje', 'bezpieczeństwo', 'częstotliwość odświeżania', 'ponowne użycie danych', 'integracja z Power BI', 'czas wdrożenia'];
+  const variants = [
+    { id: 'A', name: 'Wariant prosty', stack: 'Pliki (SharePoint/OneDrive) → Power Query w Power BI Desktop → model semantyczny (Import) → usługa Power BI (Pro)', fit: 'Mała liczba plików i użytkowników, jeden zespół', layers: ['Pliki źródłowe w SharePoint/OneDrive', 'Power Query w pliku .pbix (staging + transformacje)', 'Model semantyczny Import', 'Raporty + harmonogram odświeżeń (do 8×/dzień w Pro)'],
+      scores: { 'wydajność': [4, 'Import jest szybki przy małych danych'], 'koszt': [5, 'tylko licencje Pro'], 'skalowalność': [2, 'logika zamknięta w jednym pliku'], 'łatwość utrzymania': [3, 'proste, ale zależne od jednej osoby'], 'wymagane kompetencje': [5, 'Power Query + DAX'], 'bezpieczeństwo': [3, 'RLS w modelu, pliki w SharePoint'], 'częstotliwość odświeżania': [3, 'do 8×/dzień (Pro)'], 'ponowne użycie danych': [2, 'transformacje niedostępne dla innych modeli'], 'integracja z Power BI': [5, 'natywna'], 'czas wdrożenia': [5, 'dni'] } },
+    { id: 'B', name: 'Wariant rekomendowany (skalowalny)', stack: 'Pliki → Dataflow Gen2 (staging, czyszczenie) → Lakehouse/Warehouse (Delta) → centralny model semantyczny (Direct Lake lub Import) → raporty', fit: 'Kilka źródeł, rosnące dane, wiele raportów na jednym modelu', layers: ['Pliki źródłowe → OneLake (Lakehouse Files)', 'Dataflow Gen2: staging + standaryzacja', 'Lakehouse/Warehouse: tabele faktów i wymiarów (Delta)', 'Centralny model semantyczny (Direct Lake/Import) + RLS', 'Raporty cienkie (thin reports) podłączone do modelu'],
+      scores: { 'wydajność': [4, 'Direct Lake/Import, transformacje poza modelem'], 'koszt': [3, 'pojemność Fabric (F-SKU)'], 'skalowalność': [4, 'osobne warstwy, incremental refresh'], 'łatwość utrzymania': [4, 'logika w jednym miejscu, wielokrotne użycie'], 'wymagane kompetencje': [3, 'Fabric, Dataflow, modelowanie'], 'bezpieczeństwo': [4, 'workspace roles, RLS, OneLake security'], 'częstotliwość odświeżania': [4, 'harmonogramy i potoki, do 48×/dzień'], 'ponowne użycie danych': [5, 'tabele dostępne dla wielu modeli i narzędzi'], 'integracja z Power BI': [5, 'natywna (Fabric)'], 'czas wdrożenia': [3, 'tygodnie'] } },
+    { id: 'C', name: 'Wariant enterprise', stack: 'Źródła → Bronze (surowe) → Silver (oczyszczone, zgodne) → Gold (gwiazdy) w Lakehouse/Warehouse; potoki, monitoring, CI/CD, katalog danych, kontrola dostępu', fit: 'Wiele źródeł i domen, duże wolumeny, wymagania audytu', layers: ['Bronze: surowe pliki i ekstrakty (niezmienne)', 'Silver: standaryzacja, deduplikacja, słowniki, mapowania ID', 'Gold: fakty i wymiary zgodne (conformed), agregaty', 'Modele semantyczne domenowe + RLS/OLS', 'Potoki (Data Pipelines), monitoring, alerty jakości, Git/CI-CD, Purview'],
+      scores: { 'wydajność': [5, 'agregaty, partycje, Direct Lake'], 'koszt': [1, 'większa pojemność, zespół'], 'skalowalność': [5, 'dowolna liczba źródeł'], 'łatwość utrzymania': [3, 'wymaga procesów i zespołu'], 'wymagane kompetencje': [1, 'inżynieria danych, DevOps'], 'bezpieczeństwo': [5, 'pełna kontrola dostępu i audyt'], 'częstotliwość odświeżania': [5, 'od godzinowych do near-real-time'], 'ponowne użycie danych': [5, 'warstwa Gold dla całej organizacji'], 'integracja z Power BI': [4, 'natywna, ale bardziej złożona'], 'czas wdrożenia': [1, 'miesiące'] } }
+  ];
+  return { variants, criteria, recommended: rec, why, assumptions, rule: 'C: > 50 mln wierszy lub ≥ 8 grup źródeł lub > 1000 użytkowników · B: > 1 mln wierszy lub ≥ 3 grupy źródeł lub > 6 plików lub > 50 użytkowników lub odświeżanie częstsze niż dzienne · A: pozostałe', facts: { rows, sources, files: nFiles } };
+}
